@@ -3,12 +3,13 @@
     "pages/index/index"
   ],
   "window": {
-    "backgroundTextStyle": "light",
+    "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#2c3e50",
     "navigationBarTitleText": "中华朝代图鉴",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#f5f0e8"
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
 }
