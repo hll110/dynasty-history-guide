@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中华朝代图鉴 - 中国历史时间轴</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c-ink: #1a1a1a;
+            --c-paper: #f5f0e8;
+            --c-paper-dark: #e8e0d4;
+            --c-vermilion: #c23a30;
+            --c-vermilion-light: #d4584e;
+            --c-gold: #b8973d;
+            --c-gold-light: #d4b86a;
+            --c-jade: #2d6a4f;
+            --c-jade-light: #40916c;
+            --c-indigo: #2c3e50;
+            --c-indigo-light: #34495e;
+            --c-border: #c9b99a;
+            --c-shadow: rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Serif SC', 'SimSun', 'STSong', serif;
+            background: var(--c-paper);
+            color: var(--c-ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(184,151,61,0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(194,58,48,0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== 头部 ===== */
+        .header {
+            position: relative;
+            text-align: center;
+            padding: 28px 20px 20px;
+            background: linear-gradient(180deg, rgba(44,62,80,0.06) 0%, transparent 100%);
+            border-bottom: 2px solid var(--c-border);
+            z-index: 1;
+        }
+
+        .header-decoration {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--c-vermilion);
+        }
+
+        .header-decoration::before, .header-decoration::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            width: 8px;
+            height: 8px;
+            background: var(--c-gold);
+            transform: rotate(45deg);
+        }
+        .header-decoration::before { left: -12px; }
+        .header-decoration::after { right: -12px; }
+
+        .main-title {
+            font-family: 'Ma Shan Zheng', 'KaiTi', cursive;
+            font-size: 2.6rem;
+            color: var(--c-vermilion);
+            letter-spacing: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.08);
+            margin-bottom: 4px;
+        }
+
+        .sub-title {
+            font-size: 0.9rem;
+            color: var(--c-indigo);
+            letter-spacing: 5px;
+            opacity: 0.8;
+        }
+
+        .header-seal {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 2px 12px;
+            border: 1.5px solid var(--c-vermilion);
+            color: var(--c-vermilion);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            border-radius: 2px;
+            opacity: 0.8;
+        }
+
+        /* ===== 主布局 ===== */
+        .main-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 170px);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== 时间轴侧边栏 ===== */
+        .timeline-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, rgba(232,224,212,0.5) 0%, rgba(245,240,232,0.3) 100%);
+            border-right: 1px solid var(--c-border);
+            padding: 18px 0;
+            overflow-y: auto;
+            max-height: calc(100vh - 170px);
+            position: sticky;
+            top: 0;
+        }
+
+        .timeline-title {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--c-indigo);
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--c-border);
+        }
+
+        .timeline-list {
+            position: relative;
+            padding: 0 16px 0 44px;
+        }
+
+        .timeline-list::before {
+            content: '';
+            position: absolute;
+            left: 26px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--c-border) 0%, var(--c-gold) 50%, var(--c-border) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border-radius: 5px;
+            padding: 6px 10px 6px 12px;
+        }
+
+        .timeline-item:hover {
+            background: rgba(184,151,61,0.1);
+            transform: translateX(3px);
+        }
+
+        .timeline-item.active {
+            background: rgba(194,58,48,0.08);
+            border-left: 2px solid var(--c-vermilion);
+        }
+
+        .timeline-item.active .dynasty-name { color: var(--c-vermilion); font-weight: 700; }
+
+        .timeline-dot {
+            position: absolute;
+            left: -24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--c-paper);
+            border: 2px solid var(--c-gold);
+            z-index: 2;
+            transition: all 0.25s ease;
+        }
+
+        .timeline-item:hover .timeline-dot { background: var(--c-gold); }
+        .timeline-item.active .timeline-dot { background: var(--c-vermilion); border-color: var(--c-vermilion); }
+
+        .dynasty-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--c-indigo);
+            letter-spacing: 1px;
+        }
+
+        .dynasty-period {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 1px;
+            letter-spacing: 0.5px;
+        }
+
+        .dynasty-duration {
+            display: inline-block;
+            font-size: 0.7rem;
+            color: var(--c-gold);
+            background: rgba(184,151,61,0.1);
+            padding: 1px 6px;
+            border-radius: 8px;
+            margin-left: 4px;
+        }
+
+        /* ===== 详情面板 ===== */
+        .detail-panel {
+            flex: 1;
+            padding: 20px 30px;
+            overflow-y: auto;
+            max-height: calc(100vh - 170px);
+        }
+
+        .detail-header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1.5px solid var(--c-border);
+            position: relative;
+        }
+
+        .detail-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1.5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1.5px;
+            background: var(--c-vermilion);
+        }
+
+        .detail-dynasty-name {
+            font-family: 'Ma Shan Zheng', 'KaiTi', cursive;
+            font-size: 2.8rem;
+            color: var(--c-vermilion);
+            letter-spacing: 6px;
+            margin-bottom: 4px;
+        }
+
+        .detail-period {
+            font-size: 0.95rem;
+            color: var(--c-indigo);
+            letter-spacing: 2px;
+        }
+
+        .detail-duration {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 2px 12px;
+            background: var(--c-gold);
+            color: var(--c-paper);
+            font-size: 0.8rem;
+            border-radius: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* 信息条 */
+        .info-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: var(--c-indigo);
+        }
+
+        .info-bar-item {
+            padding: 0 14px;
+            border-right: 1px solid var(--c-border);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .info-bar-item:last-child { border-right: none; }
+
+        .info-bar-label { font-size: 0.75rem; color: #888; }
+        .info-bar-value { font-weight: 600; color: var(--c-indigo); }
+
+        /* 标签页 */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 6px 18px;
+            border: 1px solid var(--c-border);
+            background: transparent;
+            color: var(--c-indigo);
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.88rem;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.25s ease;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn:hover { border-color: var(--c-gold); color: var(--c-gold); }
+        .tab-btn.active { background: var(--c-vermilion); border-color: var(--c-vermilion); color: white; }
+
+        /* 内容区 */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 卡片基础 */
+        .info-card {
+            background: rgba(255,255,255,0.5);
+            border: 1px solid var(--c-border);
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            position: relative;
+            box-shadow: 0 1px 4px var(--c-shadow);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--c-gold);
+            border-radius: 6px 0 0 6px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--c-indigo);
+            margin-bottom: 10px;
+            padding-left: 10px;
+            border-left: 2.5px solid var(--c-vermilion);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-content {
+            line-height: 1.75;
+            color: var(--c-ink);
+            font-size: 0.9rem;
+            text-align: justify;
+            padding-left: 10px;
+        }
+
+        .highlight { color: var(--c-vermilion); font-weight: 600; }
+
+        /* 帝王横向滚动 */
+        .ruler-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 4px 2px 10px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .ruler-scroll::-webkit-scrollbar { height: 5px; }
+        .ruler-scroll::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 3px; }
+
+        .ruler-card {
+            flex: 0 0 130px;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid var(--c-border);
+            border-radius: 5px;
+            padding: 10px 8px;
+            text-align: center;
+            scroll-snap-align: start;
+            transition: all 0.25s ease;
+        }
+
+        .ruler-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px var(--c-shadow);
+            border-color: var(--c-gold);
+        }
+
+        .ruler-name { font-size: 1rem; font-weight: 700; color: var(--c-indigo); margin-bottom: 3px; }
+        .ruler-title { font-size: 0.78rem; color: var(--c-gold); margin-bottom: 4px; }
+        .ruler-reign { font-size: 0.72rem; color: #777; }
+
+        /* 事件双列网格 */
+        .event-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .event-card {
+            background: rgba(255,255,255,0.5);
+            border-radius: 5px;
+            padding: 10px 12px;
+            border: 1px solid rgba(201,185,154,0.35);
+            transition: all 0.2s ease;
+        }
+
+        .event-card:hover {
+            border-color: var(--c-gold);
+            box-shadow: 0 2px 6px var(--c-shadow);
+        }
+
+        .event-year {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: white;
+            background: var(--c-vermilion);
+            padding: 1px 8px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .event-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--c-indigo);
+            margin-bottom: 3px;
+            line-height: 1.4;
+        }
+
+        .event-desc {
+            font-size: 0.82rem;
+            color: #555;
+            line-height: 1.55;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .event-card.expanded .event-desc {
+            display: block;
+            -webkit-line-clamp: unset;
+        }
+
+        /* 展开按钮 */
+        .expand-btn {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 6px;
+            background: rgba(184,151,61,0.08);
+            border: 1px dashed var(--c-border);
+            color: var(--c-gold);
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.82rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            letter-spacing: 1px;
+        }
+
+        .expand-btn:hover { background: rgba(184,151,61,0.18); border-color: var(--c-gold); }
+
+        /* 成就标签 */
+        .achievement-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+            padding-left: 10px;
+        }
+
+        .tag {
+            padding: 2px 10px;
+            background: rgba(45,106,79,0.08);
+            color: var(--c-jade);
+            border: 1px solid rgba(45,106,79,0.15);
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* 文化4列网格 */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .culture-card {
+            background: rgba(255,255,255,0.6);
+            border-radius: 6px;
+            padding: 12px 10px;
+            border: 1px solid var(--c-border);
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .culture-card:hover { border-color: var(--c-gold); transform: translateY(-2px); }
+
+        .culture-icon { font-size: 1.8rem; margin-bottom: 6px; }
+        .culture-name { font-size: 0.92rem; font-weight: 700; color: var(--c-indigo); margin-bottom: 4px; }
+        .culture-desc { font-size: 0.78rem; color: #555; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+        /* 引言框 */
+        .quote-box {
+            background: rgba(194,58,48,0.04);
+            border-left: 3px solid var(--c-vermilion);
+            padding: 10px 16px;
+            margin: 10px 0;
+            font-style: italic;
+            color: var(--c-indigo);
+            border-radius: 0 5px 5px 0;
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 14px;
+            border-top: 1px solid var(--c-border);
+            color: #999;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* 返回顶部 */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
+            background: var(--c-vermilion);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.25s ease;
+            z-index: 100;
+            display: none;
+        }
+
+        .back-to-top:hover { background: var(--c-vermilion-light); transform: translateY(-2px); }
+        .back-to-top.show { display: block; }
+
+        /* 搜索 */
+        .search-box { padding: 0 16px 12px; }
+        .search-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--c-border);
+            border-radius: 5px;
+            background: rgba(255,255,255,0.6);
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.85rem;
+            color: var(--c-indigo);
+            outline: none;
+            transition: all 0.25s ease;
+        }
+        .search-input:focus { border-color: var(--c-gold); box-shadow: 0 0 6px rgba(184,151,61,0.15); }
+        .search-input::placeholder { color: #aaa; }
+
+        /* 表格 */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            font-size: 0.88rem;
+        }
+        .compare-table th, .compare-table td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--c-border);
+        }
+        .compare-table th {
+            background: rgba(184,151,61,0.1);
+            color: var(--c-indigo);
+            font-weight: 700;
+            width: 100px;
+        }
+        .compare-table tr:hover td { background: rgba(184,151,61,0.04); }
+
+        /* 隐藏 */
+        .hidden { display: none !important; }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .main-container { flex-direction: column; }
+            .timeline-sidebar { width: 100%; max-height: 260px; border-right: none; border-bottom: 1px solid var(--c-border); }
+            .detail-panel { max-height: none; padding: 16px; }
+            .main-title { font-size: 1.8rem; letter-spacing: 5px; }
+            .detail-dynasty-name { font-size: 2.2rem; }
+            .event-grid { grid-template-columns: 1fr; }
+            .culture-grid { grid-template-columns: repeat(2, 1fr); }
+            .ruler-card { flex: 0 0 115px; }
+            .info-bar-item { padding: 0 8px; font-size: 0.8rem; }
+        }
+
+        @media (max-width: 600px) {
+            .culture-grid { grid-template-columns: 1fr; }
+            .info-bar { font-size: 0.78rem; }
+        }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--c-paper); }
+        ::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--c-gold); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-decoration"></div>
+        <h1 class="main-title">中华朝代图鉴</h1>
+        <p class="sub-title">上下五千年 · 华夏文明史</p>
+        <div class="header-seal">历史长河</div>
+    </header>
+
+    <div class="main-container">
+        <aside class="timeline-sidebar">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索朝代、帝王或事件...">
+            </div>
+            <div class="timeline-title">历史时间轴</div>
+            <div class="timeline-list" id="timelineList"></div>
+        </aside>
+
+        <main class="detail-panel" id="detailPanel"></main>
+    </div>
+
+    <footer class="footer">
+        <p>中华朝代图鉴 · 以史为鉴，可以知兴替</p>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        const dynastyData = [
+            {
+                id: 'xia',
+                name: '夏',
+                period: '约前2070 - 前1600年',
+                duration: '约470年',
+                capital: '阳城、阳翟、斟鄩等',
+                founder: '禹',
+                lastRuler: '桀',
+                overview: '夏朝是中国史书记载的第一个世袭制王朝，标志着"公天下"变为"家天下"的历史转折。禹治水有功，受舜禅让而即位，建立夏朝。夏朝已具备国家的基本特征，设有军队、刑法和监狱等统治机构。考古学上的二里头文化被多数学者认为与夏朝晚期相关。',
+                rulers: [
+                    { name: '禹', title: '大禹', reign: '约前2070 - 前1982年' },
+                    { name: '启', title: '夏启', reign: '约前1982 - 前1963年' },
+                    { name: '太康', title: '', reign: '约前1963 - 前1955年' },
+                    { name: '仲康', title: '', reign: '约前1955 - 前1944年' },
+                    { name: '相', title: '', reign: '约前1944 - 前1913年' },
+                    { name: '少康', title: '', reign: '约前1940 - 前1880年' },
+                    { name: '杼', title: '', reign: '约前1880 - 前1851年' },
+                    { name: '孔甲', title: '', reign: '约前1740 - 前1721年' },
+                    { name: '桀', title: '夏桀', reign: '约前1652 - 前1600年' }
+                ],
+                events: [
+                    { year: '约前2070年', title: '禹建夏朝', desc: '大禹治水成功后，受舜禅让，建立夏朝，定都阳城，开创了中国历史上第一个世袭王朝。' },
+                    { year: '约前1982年', title: '启嗣位', desc: '禹之子启破坏禅让制，继承父位，确立了王位世袭制度，"家天下"由此开始。' },
+                    { year: '约前1963年', title: '太康失国', desc: '夏后氏太康沉迷游猎，不理政事，被东夷族有穷氏首领后羿所逐，夏朝统治中断数十年。' },
+                    { year: '约前1940年', title: '少康中兴', desc: '少康在有虞氏的帮助下，积蓄力量，最终灭寒浞，恢复夏朝统治，史称"少康中兴"。' },
+                    { year: '约前1880年', title: '杼即位', desc: '少康之子杼即位后，夏朝国力强盛，向东扩张，夏朝进入鼎盛时期。' },
+                    { year: '约前1740年', title: '孔甲乱政', desc: '孔甲迷信鬼神，不理朝政，诸侯离心，夏朝开始衰落。' },
+                    { year: '约前1652年', title: '桀继位', desc: '夏桀即位后暴虐无道，宠爱妹喜，修建倾宫瑶台，民怨沸腾。' },
+                    { year: '约前1600年', title: '鸣条之战', desc: '商汤率军伐夏桀，战于鸣条，夏桀败走南巢，夏朝灭亡。' }
+                ],
+                achievements: ['世袭制确立', '青铜器萌芽', '历法雏形', '原始文字', '九州划分', '二里头文化', '国家机构'],
+                culture: [
+                    { icon: '⚱️', name: '二里头文化', desc: '以河南偃师二里头遗址为代表，出土了青铜爵、绿松石龙形器等珍贵文物。' },
+                    { icon: '🏺', name: '早期青铜', desc: '出现了礼器和兵器，青铜铸造技术初步发展，标志着青铜时代的开端。' },
+                    { icon: '📜', name: '原始文字', desc: '陶器上出现了刻画符号，被认为是中国文字的雏形，为甲骨文的出现奠定了基础。' },
+                    { icon: '🌾', name: '农业进步', desc: '石器农具与木耒并用，农业生产力提高，奠定了华夏农耕文明的基础。' }
+                ],
+                summary: '夏朝作为中国第一个王朝，虽然文字记载有限，但考古发现证实了其存在。它开创的王位世袭制度影响了中国数千年的政治格局，二里头文化的发现更将中华文明史向前推进了一大步。'
+            },
+            {
+                id: 'shang',
+                name: '商',
+                period: '约前1600 - 前1046年',
+                duration: '约554年',
+                capital: '亳、殷（安阳）等',
+                founder: '汤',
+                lastRuler: '纣',
+                overview: '商朝是中国第一个有直接文字记载的王朝，甲骨文和金文的发现使商朝历史得以证实。商朝青铜文明高度发达，政治制度日趋完善，宗教祭祀活动频繁，是中国青铜时代的鼎盛时期。商朝前期多次迁都，盘庚迁殷后才稳定下来。',
+                rulers: [
+                    { name: '汤', title: '商汤', reign: '约前1600 - 前1588年' },
+                    { name: '太甲', title: '', reign: '约前1588 - 前1563年' },
+                    { name: '盘庚', title: '', reign: '约前1300 - 前1273年' },
+                    { name: '武丁', title: '', reign: '约前1250 - 前1192年' },
+                    { name: '祖甲', title: '', reign: '约前1250 - 前1192年' },
+                    { name: '帝辛', title: '纣王', reign: '前1075 - 前1046年' }
+                ],
+                events: [
+                    { year: '约前1600年', title: '商汤灭夏', desc: '商汤在鸣条之战中击败夏桀，建立商朝，定都于亳。' },
+                    { year: '约前1588年', title: '伊尹放太甲', desc: '太甲暴虐，伊尹将其放逐于桐宫，三年后太甲改过，伊尹又迎回复位。' },
+                    { year: '约前1380年', title: '九世之乱', desc: '商朝中期王室内部争夺王位，政局动荡，国力衰微，诸侯不来朝。' },
+                    { year: '约前1300年', title: '盘庚迁殷', desc: '盘庚力排众议，将都城迁至殷（今河南安阳），此后商朝稳定下来，因此商朝又称殷商。' },
+                    { year: '约前1250年', title: '武丁中兴', desc: '武丁任用傅说、甘盘等贤臣，国力强盛，对外征伐四方，商朝达到鼎盛，史称"武丁中兴"。' },
+                    { year: '约前1200年', title: '妇好出征', desc: '妇好是武丁的王后，也是中国历史上有据可查的第一位女性军事统帅，多次率军出征。' },
+                    { year: '约前1140年', title: '帝乙归妹', desc: '商王帝乙将妹妹嫁给周文王，试图笼络周人，但周人势力仍不断壮大。' },
+                    { year: '前1075年', title: '帝辛即位', desc: '帝辛（纣王）即位，初期曾平定东夷，但后期沉湎酒色，宠信妲己，重刑厚敛。' },
+                    { year: '前1047年', title: '周人伐黎', desc: '周文王伐灭黎国，威胁商朝，商朝大臣祖伊警告纣王，纣王不以为意。' },
+                    { year: '前1046年', title: '牧野之战', desc: '周武王率军伐纣，在牧野大败商军，纣王自焚于鹿台，商朝灭亡。' }
+                ],
+                achievements: ['甲骨文', '青铜器鼎盛', '历法完善', '商业萌芽', '中央官制', '殷墟考古', '妇好墓'],
+                culture: [
+                    { icon: '🦴', name: '甲骨文', desc: '中国最早的成熟文字体系，刻于龟甲兽骨之上，用于占卜记录，已发现单字约4500个。' },
+                    { icon: '⚱️', name: '青铜文明', desc: '司母戊鼎、四羊方尊等青铜器代表了当时世界最高的青铜铸造水平。' },
+                    { icon: '🔮', name: '宗教信仰', desc: '商人信奉上帝和祖先神，凡事必卜，祭祀活动是国家政治生活的重要组成部分。' },
+                    { icon: '👑', name: '妇好墓', desc: '殷墟妇好墓出土文物1928件，展现了商代晚期辉煌的物质文明和女性地位。' }
+                ],
+                summary: '商朝以其辉煌的青铜文明和成熟的甲骨文闻名于世，是中国古代文明的重要奠基期。殷墟的发掘不仅证实了商朝的存在，更为研究中国早期国家形态提供了珍贵资料。'
+            },
+            {
+                id: 'zhou',
+                name: '周',
+                period: '前1046 - 前256年',
+                duration: '约790年',
+                capital: '镐京、洛邑',
+                founder: '武王（姬发）',
+                lastRuler: '赧王',
+                overview: '周朝是中国历史上存续时间最长的王朝，分为西周和东周（春秋、战国）两个时期。周朝创立了分封制、宗法制和礼乐制度，对后世中国政治制度和文化传统产生了深远影响。孔子所言"郁郁乎文哉，吾从周"正反映了周文化的博大精深。',
+                rulers: [
+                    { name: '姬发', title: '周武王', reign: '前1046 - 前1043年' },
+                    { name: '姬旦', title: '周公', reign: '摄政前1042 - 前1036年' },
+                    { name: '姬诵', title: '周成王', reign: '前1042 - 前1021年' },
+                    { name: '姬钊', title: '周康王', reign: '前1021 - 前996年' },
+                    { name: '姬满', title: '周穆王', reign: '前976 - 前922年' },
+                    { name: '姬胡', title: '周厉王', reign: '前878 - 前841年' },
+                    { name: '姬宫湦', title: '周幽王', reign: '前781 - 前771年' },
+                    { name: '姬宜臼', title: '周平王', reign: '前770 - 前720年' },
+                    { name: '姬郑', title: '周桓王', reign: '前719 - 前697年' }
+                ],
+                events: [
+                    { year: '前1046年', title: '武王伐纣', desc: '周武王联合诸侯在牧野之战中大败商军，建立周朝，定都镐京。' },
+                    { year: '前1043年', title: '周公摄政', desc: '武王去世后成王年幼，周公旦摄政，平定三监之乱，制礼作乐，奠定周朝统治基础。' },
+                    { year: '前1042年', title: '分封诸侯', desc: '周公分封诸侯，建立以血缘关系为纽带的宗法分封体系，巩固了周朝统治。' },
+                    { year: '前841年', title: '共和行政', desc: '国人暴动，周厉王被逐，由召公、周公共同执政，史称"共和行政"，中国历史开始有确切纪年。' },
+                    { year: '前771年', title: '犬戎破镐京', desc: '申侯联合犬戎攻陷镐京，周幽王被杀，西周灭亡。' },
+                    { year: '前770年', title: '平王东迁', desc: '周平王迁都洛邑，东周开始。此后周天子权威日衰，诸侯争霸时代来临。' },
+                    { year: '前685年', title: '齐桓公称霸', desc: '齐桓公任用管仲改革，提出"尊王攘夷"口号，成为春秋首霸。' },
+                    { year: '前551年', title: '孔子诞生', desc: '孔子出生于鲁国陬邑，后创立儒家学说，成为中国传统文化的核心。' },
+                    { year: '前475年', title: '战国开始', desc: '韩赵魏三家分晋，战国时代开始，七雄争霸局面形成。' },
+                    { year: '前356年', title: '商鞅变法', desc: '秦孝公任用商鞅变法，废井田、开阡陌、奖励耕战，秦国逐渐强大。' },
+                    { year: '前221年', title: '秦灭东周', desc: '秦昭襄王灭东周，周朝正式结束，但周天子名义上的统治已名存实亡多年。' }
+                ],
+                achievements: ['分封制度', '宗法制度', '礼乐文明', '易经八卦', '诗经编纂', '青铜铭文', '百家争鸣', '儒家创立'],
+                culture: [
+                    { icon: '📖', name: '礼乐制度', desc: '周公制礼作乐，建立了一整套规范社会等级和行为的礼仪制度，成为儒家思想的重要来源。' },
+                    { icon: '⚔️', name: '春秋战国', desc: '百家争鸣的思想黄金时代，儒、道、法、墨等诸子百家争鸣，奠定了中国思想文化的基础。' },
+                    { icon: '🏛️', name: '分封宗法', desc: '以血缘关系为纽带的分封制和宗法制，构建了周朝的统治网络，影响深远。' },
+                    { icon: '📜', name: '《诗经》', desc: '中国第一部诗歌总集，收录305篇诗歌，分为风、雅、颂三部分，影响深远。' }
+                ],
+                summary: '周朝八百年基业，创造了灿烂的礼乐文明。春秋战国的百家争鸣更是中国文化史上的巅峰时期，儒家、道家等思想流派影响了中国乃至东亚数千年。'
+            },
+            {
+                id: 'qin',
+                name: '秦',
+                period: '前221 - 前206年',
+                duration: '15年',
+                capital: '咸阳',
+                founder: '嬴政（秦始皇）',
+                lastRuler: '子婴',
+                overview: '秦朝虽然短暂，却影响深远。秦始皇统一六国，建立了中国历史上第一个大一统的中央集权王朝。推行郡县制、统一文字、货币、度量衡，修筑长城和驰道，奠定了中国两千余年政治制度的基本格局。',
+                rulers: [
+                    { name: '嬴政', title: '秦始皇', reign: '前221 - 前210年' },
+                    { name: '胡亥', title: '秦二世', reign: '前210 - 前207年' },
+                    { name: '子婴', title: '', reign: '前207 - 前206年' }
+                ],
+                events: [
+                    { year: '前230-前221年', title: '秦灭六国', desc: '秦王嬴政用十年时间先后攻灭韩、赵、魏、楚、燕、齐六国，完成统一大业。' },
+                    { year: '前221年', title: '称帝建制', desc: '嬴政自称"始皇帝"，废除分封制，推行郡县制，统一文字、货币、度量衡，车同轨，书同文。' },
+                    { year: '前220年', title: '修筑驰道', desc: '秦始皇下令修筑以咸阳为中心的驰道，直通各地，加强了中央对地方的控制。' },
+                    { year: '前214年', title: '北击匈奴', desc: '蒙恬率三十万大军北击匈奴，收复河套地区，并连接和修筑万里长城。' },
+                    { year: '前213年', title: '焚书坑儒', desc: '秦始皇采纳李斯建议，焚烧民间诗书百家语，坑杀方士儒生四百六十余人。' },
+                    { year: '前212年', title: '修阿房宫', desc: '秦始皇下令修建阿房宫，征发七十万人，滥用民力，民怨沸腾。' },
+                    { year: '前210年', title: '始皇驾崩', desc: '秦始皇在巡游途中病逝于沙丘，赵高、李斯篡改遗诏，立胡亥为二世皇帝。' },
+                    { year: '前209年', title: '陈胜吴广起义', desc: '陈胜、吴广在大泽乡揭竿而起，喊出了"王侯将相宁有种乎"的豪言，反秦浪潮席卷全国。' },
+                    { year: '前207年', title: '巨鹿之战', desc: '项羽率楚军在巨鹿大破秦军主力，章邯投降，秦朝军事力量土崩瓦解。' },
+                    { year: '前206年', title: '秦朝灭亡', desc: '刘邦率军攻入咸阳，秦王子婴投降，秦朝灭亡。' }
+                ],
+                achievements: ['统一中国', '郡县制度', '统一文字', '统一度量衡', '万里长城', '驰道直道', '秦律', '兵马俑'],
+                culture: [
+                    { icon: '📜', name: '小篆统一', desc: '李斯作《仓颉篇》，以小篆为标准统一全国文字，促进了文化认同和交流。' },
+                    { icon: '⚖️', name: '秦律', desc: '秦律严密而严苛，涉及社会生活的方方面面，是法家思想的集中体现。' },
+                    { icon: '🏺', name: '兵马俑', desc: '秦始皇陵兵马俑被誉为世界第八大奇迹，展现了秦代高超的雕塑艺术和强大的军事力量。' },
+                    { icon: '🏗️', name: '万里长城', desc: '连接战国时期各国长城，形成万里长城，成为世界建筑史上的伟大工程。' }
+                ],
+                summary: '秦朝"其兴也勃焉，其亡也忽焉"。虽仅存十五年，但秦制汉承，其创立的中央集权制度为中国历代王朝所沿用。万里长城、兵马俑至今仍是中华文明的象征。'
+            },
+            {
+                id: 'han',
+                name: '汉',
+                period: '前206 - 220年',
+                duration: '426年',
+                capital: '长安、洛阳',
+                founder: '刘邦（汉高祖）',
+                lastRuler: '刘协（汉献帝）',
+                overview: '汉朝分为西汉和东汉，是中国历史上最强盛的王朝之一。汉族之名即源于此。汉武帝时期国力强盛，开拓疆域，罢黜百家独尊儒术，丝绸之路开通。汉朝在政治、经济、文化、科技等方面都取得了辉煌成就，与罗马帝国并列为当时世界两大强国。',
+                rulers: [
+                    { name: '刘邦', title: '汉高祖', reign: '前206 - 前195年' },
+                    { name: '刘恒', title: '汉文帝', reign: '前180 - 前157年' },
+                    { name: '刘启', title: '汉景帝', reign: '前157 - 前141年' },
+                    { name: '刘彻', title: '汉武帝', reign: '前141 - 前87年' },
+                    { name: '刘弗陵', title: '汉昭帝', reign: '前87 - 前74年' },
+                    { name: '刘询', title: '汉宣帝', reign: '前74 - 前49年' },
+                    { name: '刘秀', title: '汉光武帝', reign: '25 - 57年' },
+                    { name: '刘庄', title: '汉明帝', reign: '57 - 75年' },
+                    { name: '刘炟', title: '汉章帝', reign: '75 - 88年' },
+                    { name: '刘协', title: '汉献帝', reign: '189 - 220年' }
+                ],
+                events: [
+                    { year: '前206年', title: '刘邦建汉', desc: '刘邦击败项羽，建立汉朝，定都长安，史称西汉。' },
+                    { year: '前200年', title: '白登之围', desc: '汉高祖北击匈奴，被冒顿单于围困于白登山七日，后用陈平计脱险。' },
+                    { year: '前180-前141年', title: '文景之治', desc: '汉文帝、汉景帝推行休养生息政策，轻徭薄赋，社会经济恢复发展，国库充盈。' },
+                    { year: '前141-前87年', title: '武帝盛世', desc: '汉武帝北击匈奴、开通西域、独尊儒术、盐铁官营，汉朝达到鼎盛时期。' },
+                    { year: '前138年', title: '张骞出使西域', desc: '张骞奉命出使西域，开辟了丝绸之路，促进了东西方文化交流。' },
+                    { year: '前119年', title: '漠北之战', desc: '卫青、霍去病分路出击匈奴，大败匈奴主力，匈奴远遁漠北。' },
+                    { year: '前60年', title: '西域都护府', desc: '汉朝设立西域都护府，标志着西域正式纳入中国版图。' },
+                    { year: '前33年', title: '昭君出塞', desc: '王昭君远嫁匈奴呼韩邪单于，促进了汉匈和平友好关系。' },
+                    { year: '8年', title: '王莽篡汉', desc: '外戚王莽篡汉自立，建立"新"朝，推行托古改制。' },
+                    { year: '17-27年', title: '绿林赤眉起义', desc: '王匡、王凤领导绿林军，樊崇领导赤眉军起义，最终推翻王莽政权。' },
+                    { year: '25年', title: '光武中兴', desc: '刘秀击败王莽及各路起义军，重建汉朝，定都洛阳，史称东汉。' },
+                    { year: '73年', title: '班超出使西域', desc: '班超投笔从戎，出使西域，重建西域都护府，巩固了汉朝对西域的统治。' },
+                    { year: '105年', title: '蔡伦改进造纸术', desc: '蔡伦改进造纸术，使纸张成为主要书写材料，推动了文化传播。' },
+                    { year: '184年', title: '黄巾起义', desc: '张角领导的黄巾起义爆发，虽然被镇压，但动摇了东汉统治根基。' },
+                    { year: '220年', title: '东汉灭亡', desc: '曹丕逼汉献帝禅位，建立魏国，汉朝正式灭亡。' }
+                ],
+                achievements: ['独尊儒术', '丝绸之路', '造纸术', '史记', '汉书', '太初历', '乐府诗', '地动仪', '麻沸散'],
+                culture: [
+                    { icon: '📚', name: '史学辉煌', desc: '司马迁著《史记》，班固撰《汉书》，开创了中国纪传体史书的先河。' },
+                    { icon: '🎭', name: '汉赋乐府', desc: '司马相如、扬雄等人的汉赋气势恢宏，乐府民歌则质朴动人。' },
+                    { icon: '🔬', name: '科技发达', desc: '张衡发明地动仪和浑天仪，张仲景著《伤寒杂病论》，华佗发明麻沸散。' },
+                    { icon: '🌍', name: '丝绸之路', desc: '张骞凿空西域，开辟丝绸之路，促进了东西方经济文化交流。' }
+                ],
+                summary: '汉朝四百年江山，"明犯强汉者，虽远必诛"。它不仅奠定了汉族的文化认同，更在政治制度、思想文化和对外交流方面为后世树立了典范。造纸术的发明更是对人类文明的重大贡献。'
+            },
+            {
+                id: 'sanguo',
+                name: '三国',
+                period: '220 - 280年',
+                duration: '60年',
+                capital: '洛阳、成都、建业',
+                founder: '曹丕、刘备、孙权',
+                lastRuler: '孙皓',
+                overview: '三国时期是中国历史上一个英雄辈出、风云激荡的时代。魏、蜀、吴三国鼎立，政治军事斗争激烈，人才辈出。同时，这一时期的文化艺术也有独特发展，《三国志》和《三国演义》使这段历史家喻户晓。曹操、刘备、孙权三雄争霸的故事千古流传。',
+                rulers: [
+                    { name: '曹丕', title: '魏文帝', reign: '220 - 226年' },
+                    { name: '曹叡', title: '魏明帝', reign: '226 - 239年' },
+                    { name: '刘备', title: '汉昭烈帝', reign: '221 - 223年' },
+                    { name: '刘禅', title: '蜀后主', reign: '223 - 263年' },
+                    { name: '孙权', title: '吴大帝', reign: '229 - 252年' },
+                    { name: '孙皓', title: '吴末帝', reign: '264 - 280年' }
+                ],
+                events: [
+                    { year: '184年', title: '黄巾起义', desc: '张角以"苍天已死，黄天当立"为口号发动起义，揭开东汉末年乱世序幕。' },
+                    { year: '190年', title: '董卓之乱', desc: '董卓入洛阳废少帝立献帝，袁绍等关东诸侯联合讨伐董卓。' },
+                    { year: '200年', title: '官渡之战', desc: '曹操以少胜多，大败袁绍，奠定了统一北方的基础。' },
+                    { year: '208年', title: '赤壁之战', desc: '孙刘联军在赤壁火烧曹军战船，曹操统一南方的企图破灭，三国鼎立雏形形成。' },
+                    { year: '220年', title: '曹丕建魏', desc: '曹丕代汉称帝，国号魏，定都洛阳。' },
+                    { year: '221年', title: '刘备建蜀', desc: '刘备在成都称帝，国号汉，史称蜀汉。' },
+                    { year: '222年', title: '夷陵之战', desc: '刘备为报关羽之仇伐吴，被陆逊火烧连营七百里，蜀汉元气大伤。' },
+                    { year: '229年', title: '孙权建吴', desc: '孙权正式称帝，国号吴，定都建业，三国鼎立局面正式形成。' },
+                    { year: '263年', title: '魏灭蜀', desc: '司马昭派钟会、邓艾伐蜀，刘禅投降，蜀汉灭亡。' },
+                    { year: '280年', title: '晋灭吴', desc: '晋武帝司马炎发兵灭吴，三国归晋，天下重新统一。' }
+                ],
+                achievements: ['建安文学', '九品中正制', '诸葛亮治国', '屯田制度', '水利建设', '书法发展'],
+                culture: [
+                    { icon: '📖', name: '建安风骨', desc: '曹操、曹丕、曹植父子和"建安七子"的诗歌，风格刚健有力，史称"建安风骨"。' },
+                    { icon: '🎨', name: '书法艺术', desc: '钟繇的楷书、王羲之的书法渊源，书法艺术在魏晋之际开始蓬勃发展。' },
+                    { icon: '🧮', name: '刘徽注《九章》', desc: '数学家刘徽为《九章算术》作注，提出割圆术，是中国古代数学的重要成就。' },
+                    { icon: '🏛️', name: '屯田制度', desc: '曹操在北方推行屯田制，恢复农业生产，为曹魏政权奠定了经济基础。' }
+                ],
+                summary: '三国虽为乱世，却孕育了璀璨的文化。诸葛亮的智慧、关羽的忠义、曹操的雄才，都成为后世传颂的永恒主题。"天下大势，分久必合"，三国归晋是历史的必然。'
+            },
+            {
+                id: 'jin',
+                name: '晋',
+                period: '265 - 420年',
+                duration: '155年',
+                capital: '洛阳、建康',
+                founder: '司马炎（晋武帝）',
+                lastRuler: '司马德文（晋恭帝）',
+                overview: '晋朝分为西晋和东晋。西晋短暂统一中国，但很快因八王之乱而衰落。永嘉之乱后，晋室南迁建立东晋，与北方"五胡十六国"形成对峙，史称"东晋十六国"。晋朝是玄学盛行、士族门阀制度确立的时期，也是中国艺术和文学高度发展的时代。',
+                rulers: [
+                    { name: '司马炎', title: '晋武帝', reign: '265 - 290年' },
+                    { name: '司马衷', title: '晋惠帝', reign: '290 - 307年' },
+                    { name: '司马睿', title: '晋元帝', reign: '317 - 323年' },
+                    { name: '司马曜', title: '晋孝武帝', reign: '372 - 396年' },
+                    { name: '司马德宗', title: '晋安帝', reign: '397 - 419年' }
+                ],
+                events: [
+                    { year: '265年', title: '西晋建立', desc: '司马炎篡魏建立晋朝，定都洛阳。' },
+                    { year: '280年', title: '灭吴统一', desc: '晋灭东吴，三国归晋，中国再次统一。' },
+                    { year: '290年', title: '晋武帝驾崩', desc: '晋武帝去世，太子司马衷即位，为晋惠帝，皇后贾南风专权。' },
+                    { year: '291-306年', title: '八王之乱', desc: '西晋皇族为争夺皇位爆发内乱，严重削弱了晋朝统治力量，社会经济遭到巨大破坏。' },
+                    { year: '304年', title: '刘渊称汉', desc: '匈奴贵族刘渊在并州起兵，称汉王，五胡乱华开始。' },
+                    { year: '311年', title: '永嘉之乱', desc: '匈奴刘聪攻陷洛阳，俘虏晋怀帝，屠杀王公士民三万余人，北方陷入混乱。' },
+                    { year: '316年', title: '长安沦陷', desc: '刘曜攻陷长安，晋愍帝投降，西晋灭亡。' },
+                    { year: '317年', title: '东晋建立', desc: '司马睿在江南士族支持下于建康称帝，建立东晋，王导主政。' },
+                    { year: '383年', title: '淝水之战', desc: '东晋谢玄率北府兵在淝水以少胜多大败前秦苻坚，保全了东晋江山，"草木皆兵"、"风声鹤唳"典出于此。' },
+                    { year: '399年', title: '孙恩起义', desc: '孙恩在东南沿海发动起义，攻入会稽，威胁东晋统治中心。' },
+                    { year: '420年', title: '东晋灭亡', desc: '刘裕代晋建立刘宋，南朝开始。' }
+                ],
+                achievements: ['玄学兴起', '书法巅峰', '田园诗', '志怪小说', '裴秀制图', '注疏学', '佛教传播'],
+                culture: [
+                    { icon: '🖌️', name: '书法圣品', desc: '王羲之《兰亭序》被誉为"天下第一行书"，王献之、钟繇等书法家群英荟萃。' },
+                    { icon: '🎨', name: '绘画艺术', desc: '顾恺之提出"传神写照"，其《女史箴图》《洛神赋图》是中国绘画史上的瑰宝。' },
+                    { icon: '📖', name: '志怪小说', desc: '干宝《搜神记》、刘义庆《世说新语》等作品开创了中国小说的新体裁。' },
+                    { icon: '🌾', name: '田园诗歌', desc: '陶渊明开创田园诗派，"采菊东篱下，悠然见南山"成为千古名句。' }
+                ],
+                summary: '晋朝是中国文化转型的重要时期，士族文化、玄学思想、书法艺术都达到了新的高度。"魏晋风流"成为后世文人追求的理想人格境界。'
+            },
+            {
+                id: 'nanbeichao',
+                name: '南北朝',
+                period: '420 - 589年',
+                duration: '169年',
+                capital: '建康、平城、洛阳、长安',
+                founder: '刘裕、拓跋珪',
+                lastRuler: '陈叔宝、宇文阐',
+                overview: '南北朝是中国历史上南北分裂的时期。南朝依次更替为宋、齐、梁、陈，北朝则包括北魏、东魏、西魏、北齐、北周。这一时期民族大融合加速，佛教兴盛，科技文化也有重要发展。祖冲之、贾思勰等科学家取得世界领先成就，为隋唐大一统准备了条件。',
+                rulers: [
+                    { name: '刘裕', title: '宋武帝', reign: '420 - 422年' },
+                    { name: '萧道成', title: '齐高帝', reign: '479 - 482年' },
+                    { name: '萧衍', title: '梁武帝', reign: '502 - 549年' },
+                    { name: '陈霸先', title: '陈武帝', reign: '557 - 559年' },
+                    { name: '拓跋珪', title: '北魏道武帝', reign: '386 - 409年' },
+                    { name: '拓跋宏', title: '北魏孝文帝', reign: '471 - 499年' },
+                    { name: '宇文邕', title: '北周武帝', reign: '560 - 578年' }
+                ],
+                events: [
+                    { year: '420年', title: '刘宋建立', desc: '刘裕代晋建宋，南朝开始。' },
+                    { year: '439年', title: '北魏统一北方', desc: '北魏太武帝拓跋焘统一北方，南北朝对峙局面正式形成。' },
+                    { year: '479年', title: '萧齐代宋', desc: '萧道成废宋顺帝自立，建立南齐。' },
+                    { year: '494年', title: '孝文帝改革', desc: '北魏孝文帝迁都洛阳，推行汉化改革，改汉姓、穿汉服、说汉语，促进了民族融合。' },
+                    { year: '502年', title: '萧梁建立', desc: '萧衍代齐建梁，为梁武帝，在位长达四十八年。' },
+                    { year: '534-535年', title: '北魏分裂', desc: '北魏分裂为东魏和西魏，后分别被北齐、北周取代。' },
+                    { year: '548年', title: '侯景之乱', desc: '降将侯景在梁朝发动叛乱，攻陷建康，梁武帝饿死台城，江南社会经济遭到严重破坏。' },
+                    { year: '557年', title: '南陈建立', desc: '陈霸先平定侯景之乱后代梁建陈，南朝最后一个政权。' },
+                    { year: '577年', title: '北周灭北齐', desc: '北周武帝灭北齐，统一北方。' },
+                    { year: '581年', title: '杨坚建隋', desc: '杨坚代周建隋，北朝结束。' },
+                    { year: '589年', title: '隋灭陈', desc: '隋文帝发兵灭陈，中国重新统一。' }
+                ],
+                achievements: ['圆周率', '齐民要术', '水经注', '文心雕龙', '佛教艺术', '民族融合', '三省六部雏形'],
+                culture: [
+                    { icon: '🔢', name: '数学成就', desc: '祖冲之将圆周率精确到小数点后七位，领先世界近千年。' },
+                    { icon: '🏛️', name: '石窟艺术', desc: '云冈石窟、龙门石窟、敦煌莫高窟等佛教艺术宝库在这一时期大量开凿。' },
+                    { icon: '📖', name: '文学理论', desc: '刘勰《文心雕龙》是中国最早的系统文学理论著作，钟嵘《诗品》则开创了诗歌评论的先河。' },
+                    { icon: '🌾', name: '农学巨著', desc: '贾思勰《齐民要术》是中国现存最早的完整农书，系统总结了六世纪以前的农业技术。' }
+                ],
+                summary: '南北朝虽然政治分裂、战乱频仍，但文化上却呈现出多元交融的繁荣景象。民族大融合、佛教艺术、科技成就都为隋唐盛世积蓄了力量。'
+            },
+            {
+                id: 'sui',
+                name: '隋',
+                period: '581 - 618年',
+                duration: '37年',
+                capital: '大兴（长安）、洛阳',
+                founder: '杨坚（隋文帝）',
+                lastRuler: '杨广（隋炀帝）',
+                overview: '隋朝结束了近三百年的分裂局面，重新统一中国。隋文帝开创"开皇之治"，但隋炀帝好大喜功，开凿大运河、三征高句丽，滥用民力导致天下大乱，隋朝二世而亡。然而隋制多为唐承，其影响深远，正如唐人所说"唐承隋制"。',
+                rulers: [
+                    { name: '杨坚', title: '隋文帝', reign: '581 - 604年' },
+                    { name: '杨广', title: '隋炀帝', reign: '604 - 618年' }
+                ],
+                events: [
+                    { year: '581年', title: '隋朝建立', desc: '杨坚代周建隋，定都大兴（长安）。' },
+                    { year: '589年', title: '统一全国', desc: '隋文帝派杨广、杨素率军灭陈，结束了近三百年的分裂局面。' },
+                    { year: '590年', title: '推行均田制', desc: '隋文帝在全国范围内推行均田制，使农民获得土地，促进了农业生产的恢复。' },
+                    { year: '605年', title: '创立科举', desc: '隋炀帝设进士科，标志着科举制度的正式创立，打破了门阀垄断。' },
+                    { year: '605-610年', title: '开凿大运河', desc: '隋炀帝征发数百万民夫开凿贯通南北的大运河，以洛阳为中心，北抵涿郡，南至余杭。' },
+                    { year: '607年', title: '营建东都', desc: '隋炀帝下令营建东都洛阳，作为政治、经济中心，工程量浩大。' },
+                    { year: '611-614年', title: '三征高句丽', desc: '隋炀帝三次征讨高句丽，均遭失败，国力大损，民怨沸腾，死伤无数。' },
+                    { year: '611年', title: '隋末起义', desc: '王薄在长白山首举义旗，窦建德、李密、杜伏威等纷纷起兵反隋。' },
+                    { year: '617年', title: '李渊起兵', desc: '李渊在晋阳起兵，攻入长安，立代王杨侑为帝，自为大丞相。' },
+                    { year: '618年', title: '隋朝灭亡', desc: '宇文化及在江都发动兵变，缢杀隋炀帝，隋朝灭亡。' }
+                ],
+                achievements: ['统一全国', '大运河', '科举制度', '三省六部', '开皇律', '赵州桥', '均田制'],
+                culture: [
+                    { icon: '🌊', name: '大运河', desc: '北起涿郡，南至余杭，全长两千余公里，是世界上最伟大的水利工程之一，至今仍在使用。' },
+                    { icon: '📜', name: '科举制度', desc: '打破了世族门阀对仕途的垄断，为寒门子弟提供了上升通道，影响中国一千三百年。' },
+                    { icon: '🏗️', name: '赵州桥', desc: '李春设计建造的赵州桥，是世界上现存最古老的单孔敞肩石拱桥。' },
+                    { icon: '⚖️', name: '开皇律', desc: '隋文帝制定的《开皇律》简化刑律，减省死刑条款，对后世法律影响深远。' }
+                ],
+                summary: '隋朝如流星划过历史长空，短暂而璀璨。其创立的制度为唐朝所继承发展，大运河更是泽被后世千年。"尽道隋亡为此河，至今千里赖通波"。'
+            },
+            {
+                id: 'tang',
+                name: '唐',
+                period: '618 - 907年',
+                duration: '289年',
+                capital: '长安、洛阳',
+                founder: '李渊（唐高祖）',
+                lastRuler: '李柷（唐哀帝）',
+                overview: '唐朝是中国历史上最为辉煌灿烂的朝代之一，被誉为"盛唐"。政治开明、经济繁荣、文化昌明、国力强盛，长安成为当时世界上最大的国际都市。诗歌、书法、绘画等艺术达到巅峰，对外交流频繁，万邦来朝，与阿拉伯帝国并列为当时世界两大强国。',
+                rulers: [
+                    { name: '李渊', title: '唐高祖', reign: '618 - 626年' },
+                    { name: '李世民', title: '唐太宗', reign: '626 - 649年' },
+                    { name: '李治', title: '唐高宗', reign: '649 - 683年' },
+                    { name: '武则天', title: '则天皇帝', reign: '690 - 705年' },
+                    { name: '李隆基', title: '唐玄宗', reign: '712 - 756年' },
+                    { name: '李纯', title: '唐宪宗', reign: '805 - 820年' },
+                    { name: '李忱', title: '唐宣宗', reign: '846 - 859年' },
+                    { name: '李晔', title: '唐昭宗', reign: '888 - 904年' }
+                ],
+                events: [
+                    { year: '618年', title: '唐朝建立', desc: '李渊在长安称帝，建立唐朝。' },
+                    { year: '626年', title: '玄武门之变', desc: '李世民发动玄武门之变，杀太子李建成，后即位为唐太宗。' },
+                    { year: '627-649年', title: '贞观之治', desc: '唐太宗励精图治，虚心纳谏，政治清明，社会安定，史称"贞观之治"。' },
+                    { year: '630年', title: '灭东突厥', desc: '李靖率军大败东突厥，俘颉利可汗，各族首领尊唐太宗为"天可汗"。' },
+                    { year: '640年', title: '设安西都护府', desc: '唐朝在西域设立安西都护府，统辖西域广大地区。' },
+                    { year: '690年', title: '武则天称帝', desc: '武则天改唐为周，成为中国历史上唯一的女皇帝。' },
+                    { year: '713-741年', title: '开元盛世', desc: '唐玄宗前期励精图治，唐朝国力达到顶峰，经济繁荣，文化昌盛。' },
+                    { year: '754年', title: '鉴真东渡', desc: '鉴真和尚第六次东渡日本成功，传播佛教和唐朝文化。' },
+                    { year: '755年', title: '安史之乱', desc: '安禄山、史思明发动叛乱，持续八年，唐朝由盛转衰。' },
+                    { year: '780年', title: '两税法', desc: '宰相杨炎推行两税法，改变了自战国以来以人丁为主的赋税制度。' },
+                    { year: '835年', title: '甘露之变', desc: '唐文宗与宰相李训、郑注密谋诛杀宦官，事败，朝臣被杀者千余人。' },
+                    { year: '875-884年', title: '黄巢起义', desc: '黄巢领导的农民起义席卷大半个中国，攻入长安，唐朝名存实亡。' },
+                    { year: '881年', title: '黄巢入长安', desc: '黄巢攻占长安，建立大齐政权，但很快因内部分裂和唐军反扑而失败。' },
+                    { year: '907年', title: '唐朝灭亡', desc: '朱温废唐哀帝，建立后梁，唐朝灭亡。' }
+                ],
+                achievements: ['贞观之治', '开元盛世', '唐诗巅峰', '雕版印刷', '丝绸之路', '科举完善', '三省六部', ' Japanese文化交流'],
+                culture: [
+                    { icon: '📜', name: '诗歌黄金时代', desc: '李白、杜甫、白居易、王维等诗人辈出，唐诗成为中国文学史上不可逾越的高峰。' },
+                    { icon: '🎨', name: '书画艺术', desc: '颜真卿、柳公权的楷书，吴道子的绘画，张旭、怀素的草书，各领风骚。' },
+                    { icon: '🌍', name: '开放包容', desc: '长安城内胡汉杂处，各国使者、商人、僧人云集，形成了开放包容的国际大都会风貌。' },
+                    { icon: '🔬', name: '科技进步', desc: '僧一行实测子午线，孙思邈著《千金方》，雕版印刷术广泛应用。' }
+                ],
+                summary: '唐朝是中国封建社会的巅峰，其文化自信、开放包容的气度至今令人向往。"九天阊阖开宫殿，万国衣冠拜冕旒"正是盛唐气象的真实写照。唐诗更是中华文化宝库中最璀璨的明珠。'
+            },
+            {
+                id: 'wudai',
+                name: '五代十国',
+                period: '907 - 979年',
+                duration: '72年',
+                capital: '开封、洛阳、金陵等',
+                founder: '朱温',
+                lastRuler: '李煜',
+                overview: '五代十国是唐末藩镇割据的延续，北方先后出现后梁、后唐、后晋、后汉、后周五个短命王朝，南方则并存十个割据政权。这一时期战乱频繁，但南方经济持续发展，为宋朝的统一和繁荣奠定了基础。',
+                rulers: [
+                    { name: '朱温', title: '后梁太祖', reign: '907 - 912年' },
+                    { name: '李存勖', title: '后唐庄宗', reign: '923 - 926年' },
+                    { name: '石敬瑭', title: '后晋高祖', reign: '936 - 942年' },
+                    { name: '刘知远', title: '后汉高祖', reign: '947 - 948年' },
+                    { name: '郭威', title: '后周太祖', reign: '951 - 954年' },
+                    { name: '柴荣', title: '后周世宗', reign: '954 - 959年' },
+                    { name: '李昪', title: '南唐烈祖', reign: '937 - 943年' }
+                ],
+                events: [
+                    { year: '907年', title: '后梁建立', desc: '朱温废唐建梁，五代开始。' },
+                    { year: '916年', title: '契丹建国', desc: '耶律阿保机统一契丹各部，建立契丹国（后改辽）。' },
+                    { year: '923年', title: '后唐灭后梁', desc: '李存勖灭后梁，建立后唐。' },
+                    { year: '936年', title: '石敬瑭割让燕云', desc: '石敬瑭以割让燕云十六州为代价，换取契丹支持建立后晋，对后世国防影响深远。' },
+                    { year: '947年', title: '契丹改国号辽', desc: '耶律德光改契丹国号为辽，纵兵掠夺中原后北返，死于归途。' },
+                    { year: '954年', title: '周世宗改革', desc: '后周世宗柴荣励精图治，改革军政，整饬吏治，为后来北宋统一奠定了基础。' },
+                    { year: '959年', title: '世宗北伐', desc: '柴荣率军北伐，收复瀛、莫二州和瓦桥、益津、淤口三关，契丹震动。' },
+                    { year: '960年', title: '陈桥兵变', desc: '赵匡胤发动陈桥兵变，黄袍加身，建立宋朝，五代结束。' },
+                    { year: '971年', title: '宋灭南汉', desc: '宋军攻占广州，南汉灭亡。' },
+                    { year: '979年', title: '北宋统一', desc: '宋太宗灭北汉，十国全部归宋，中国基本统一。' }
+                ],
+                achievements: ['词的发展', '南方经济', '柴荣改革', '雕版印刷', '佛教兴盛', '画院设立'],
+                culture: [
+                    { icon: '📖', name: '词体兴起', desc: '温庭筠、韦庄、李煜等人的词作，使词这一文学体裁日益成熟，为宋词的发展开辟了道路。' },
+                    { icon: '🎨', name: '山水画', desc: '荆浩、关仝、董源、巨然等画家开创了北方和南方山水画派，影响深远。' },
+                    { icon: '🏛️', name: '南方发展', desc: '北方战乱频仍，南方诸国相对安定，经济文化持续发展，成为全国经济的重心。' },
+                    { icon: '📜', name: '《韩熙载夜宴图》', desc: '顾闳中所绘，描绘了南唐大臣韩熙载夜宴宾客的场景，是中国人物画的杰作。' }
+                ],
+                summary: '五代十国虽为乱世，却孕育了新的文化因子。词的兴起、南方经济的发展，都为两宋文明的繁荣做了准备。"春花秋月何时了，往事知多少"。'
+            },
+            {
+                id: 'song',
+                name: '宋',
+                period: '960 - 1279年',
+                duration: '319年',
+                capital: '开封、临安',
+                founder: '赵匡胤（宋太祖）',
+                lastRuler: '赵昺（宋帝昺）',
+                overview: '宋朝分为北宋和南宋，是中国历史上经济、文化、科技最为发达的时期之一。虽然军事上积弱，与辽、金、西夏长期对峙，但内部经济繁荣，商业发达，城市兴起，科技创造层出不穷，文化思想极为活跃。宋朝的GDP曾占当时世界的一半以上。',
+                rulers: [
+                    { name: '赵匡胤', title: '宋太祖', reign: '960 - 976年' },
+                    { name: '赵光义', title: '宋太宗', reign: '976 - 997年' },
+                    { name: '赵恒', title: '宋真宗', reign: '997 - 1022年' },
+                    { name: '赵祯', title: '宋仁宗', reign: '1022 - 1063年' },
+                    { name: '赵顼', title: '宋神宗', reign: '1067 - 1085年' },
+                    { name: '赵煦', title: '宋哲宗', reign: '1085 - 1100年' },
+                    { name: '赵佶', title: '宋徽宗', reign: '1100 - 1125年' },
+                    { name: '赵构', title: '宋高宗', reign: '1127 - 1162年' },
+                    { name: '赵昚', title: '宋孝宗', reign: '1162 - 1189年' }
+                ],
+                events: [
+                    { year: '960年', title: '北宋建立', desc: '赵匡胤陈桥兵变，黄袍加身，建立宋朝，定都开封。' },
+                    { year: '963年', title: '杯酒释兵权', desc: '宋太祖设宴款待石守信等将领，劝其交出兵权，以和平方式解决了唐末以来藩镇割据问题。' },
+                    { year: '1004年', title: '澶渊之盟', desc: '宋真宗与辽圣宗订立和约，宋辽约为兄弟之国，维持了近百年的和平。' },
+                    { year: '1038年', title: '西夏建立', desc: '李元昊称帝，建立西夏，宋夏战争爆发。' },
+                    { year: '1043年', title: '庆历新政', desc: '范仲淹提出"先天下之忧而忧"，推行新政，因触动既得利益而失败。' },
+                    { year: '1069年', title: '王安石变法', desc: '宋神宗任用王安石推行新法，涉及经济、军事、教育等多方面，因阻力太大最终失败。' },
+                    { year: '1088年', title: '水运仪象台', desc: '苏颂、韩公廉等制成水运仪象台，集观测、演示、报时于一体，是世界最早的天文钟。' },
+                    { year: '1115年', title: '金朝建立', desc: '女真族完颜阿骨打建立金朝，很快成为宋朝的劲敌。' },
+                    { year: '1127年', title: '靖康之变', desc: '金军攻破开封，俘虏徽钦二帝，北宋灭亡。' },
+                    { year: '1127年', title: '南宋建立', desc: '赵构在南京应天府即位，后迁都临安（杭州），史称南宋。' },
+                    { year: '1141年', title: '绍兴和议', desc: '宋金达成和议，南宋向金称臣纳贡，以淮河至大散关为界。' },
+                    { year: '1206年', title: '成吉思汗统一蒙古', desc: '铁木真统一蒙古各部，建立大蒙古国，对宋朝构成巨大威胁。' },
+                    { year: '1234年', title: '宋蒙联合灭金', desc: '南宋与蒙古联合攻金，金朝灭亡，宋蒙直接对峙。' },
+                    { year: '1279年', title: '崖山海战', desc: '元军与宋军在崖山决战，陆秀夫背负幼帝赵昺投海殉国，南宋灭亡。' }
+                ],
+                achievements: ['宋词巅峰', '四大发明', '程朱理学', '清明上河图', '交子纸币', '活字印刷', '水运仪象台', '书院教育'],
+                culture: [
+                    { icon: '📜', name: '宋词', desc: '苏轼、辛弃疾、李清照、柳永等词人将宋词推向巅峰，与唐诗并称中国文学的两大瑰宝。' },
+                    { icon: '🔬', name: '科技革命', desc: '毕昇发明活字印刷术，指南针用于航海，火药武器广泛应用，沈括著《梦溪笔谈》。' },
+                    { icon: '🎨', name: '文人画', desc: '苏轼、米芾等文人将诗书画融为一体，开创了注重意境的文人画传统。' },
+                    { icon: '🏛️', name: '理学兴起', desc: '程颢、程颐、朱熹等理学家构建了新儒学体系，对东亚文化影响深远。' }
+                ],
+                summary: '宋朝"积贫积弱"却文化昌明，是中国古代文明的高峰。"华夏民族之文化，历数千载之演进，造极于赵宋之世"。科技创新、文化繁荣的程度在世界历史上也极为罕见。'
+            },
+            {
+                id: 'yuan',
+                name: '元',
+                period: '1271 - 1368年',
+                duration: '97年',
+                capital: '大都（北京）',
+                founder: '忽必烈（元世祖）',
+                lastRuler: '妥欢帖睦尔（元顺帝）',
+                overview: '元朝是中国历史上第一个由少数民族建立的大一统王朝，疆域空前辽阔。元朝推行行省制度，加强了中央对地方的控制。中外交流频繁，马可·波罗等欧洲旅行家来华，促进了东西方文化交流。元曲与唐诗宋词并列为一代文学之胜。',
+                rulers: [
+                    { name: '忽必烈', title: '元世祖', reign: '1260 - 1294年' },
+                    { name: '铁穆耳', title: '元成宗', reign: '1294 - 1307年' },
+                    { name: '海山', title: '元武宗', reign: '1307 - 1311年' },
+                    { name: '爱育黎拔力八达', title: '元仁宗', reign: '1311 - 1320年' },
+                    { name: '硕德八剌', title: '元英宗', reign: '1320 - 1323年' }
+                ],
+                events: [
+                    { year: '1206年', title: '成吉思汗建国', desc: '铁木真统一蒙古各部，被推举为成吉思汗，建立大蒙古国。' },
+                    { year: '1219年', title: '成吉思汗西征', desc: '成吉思汗率军西征，灭花剌子模，兵锋直抵黑海。' },
+                    { year: '1234年', title: '蒙古灭金', desc: '蒙古与南宋联合灭金，金朝灭亡。' },
+                    { year: '1259年', title: '蒙哥汗去世', desc: '蒙哥汗在钓鱼城下去世，蒙古帝国分裂为四大汗国。' },
+                    { year: '1271年', title: '元朝建立', desc: '忽必烈取《易经》"大哉乾元"之意，定国号为"大元"。' },
+                    { year: '1276年', title: '元军占临安', desc: '元军攻入南宋都城临安，俘宋恭帝。' },
+                    { year: '1279年', title: '灭南宋', desc: '元军在崖山海战中击败南宋残余势力，统一全国。' },
+                    { year: '1281年', title: '远征日本', desc: '元军两次远征日本，均因台风而失败，日本称台风为"神风"。' },
+                    { year: '1351年', title: '红巾起义', desc: '韩山童、刘福通领导红巾军起义，反抗元朝统治。' },
+                    { year: '1368年', title: '元朝灭亡', desc: '朱元璋建立明朝，派徐达北伐，元顺帝北逃上都，元朝灭亡。' }
+                ],
+                achievements: ['行省制度', '元曲', '中外交流', '郭守敬授时历', '开凿运河', '纸币流通', '疆域辽阔'],
+                culture: [
+                    { icon: '🎭', name: '元曲', desc: '关汉卿、马致远、白朴、郑光祖等元曲四大家的杂剧和散曲，达到了戏曲艺术的高峰。' },
+                    { icon: '🌍', name: '中外交流', desc: '马可·波罗、伊本·白图泰等旅行家来华，丝绸之路空前繁荣，中外文化交流密切。' },
+                    { icon: '🔬', name: '科技成就', desc: '郭守敬编制《授时历》，精度与现行公历相当但早三百年；王祯著《农书》。' },
+                    { icon: '📜', name: '王实甫《西厢记》', desc: '"愿天下有情人终成眷属"，《西厢记》是中国古典戏剧的不朽名著。' }
+                ],
+                summary: '元朝疆域辽阔，制度创新，文化交流频繁。元曲的成就更是中国戏曲史上的重要篇章，对后世产生了深远影响。行省制度更是沿用至今。'
+            },
+            {
+                id: 'ming',
+                name: '明',
+                period: '1368 - 1644年',
+                duration: '276年',
+                capital: '南京、北京',
+                founder: '朱元璋（明太祖）',
+                lastRuler: '朱由检（明思宗）',
+                overview: '明朝是中国历史上最后一个由汉族建立的大一统王朝。明太祖朱元璋废除丞相制，加强皇权。明朝前期国力强盛，郑和七下西洋展示了强大的航海能力。中后期虽然出现政治腐败，但商品经济发展，资本主义萌芽出现，思想文化也很活跃。',
+                rulers: [
+                    { name: '朱元璋', title: '明太祖', reign: '1368 - 1398年' },
+                    { name: '朱棣', title: '明成祖', reign: '1402 - 1424年' },
+                    { name: '朱瞻基', title: '明宣宗', reign: '1425 - 1435年' },
+                    { name: '朱祁镇', title: '明英宗', reign: '1435 - 1449, 1457 - 1464年' },
+                    { name: '朱见深', title: '明宪宗', reign: '1464 - 1487年' },
+                    { name: '朱祐樘', title: '明孝宗', reign: '1487 - 1505年' },
+                    { name: '朱厚照', title: '明武宗', reign: '1505 - 1521年' },
+                    { name: '朱厚熜', title: '明世宗', reign: '1521 - 1566年' },
+                    { name: '朱翊钧', title: '明神宗', reign: '1572 - 1620年' },
+                    { name: '朱由检', title: '明思宗', reign: '1627 - 1644年' }
+                ],
+                events: [
+                    { year: '1368年', title: '明朝建立', desc: '朱元璋在应天称帝，建立明朝，定都南京。' },
+                    { year: '1380年', title: '废丞相', desc: '朱元璋以胡惟庸案为契机，废除丞相制度，六部直接对皇帝负责，皇权高度集中。' },
+                    { year: '1399年', title: '靖难之役', desc: '燕王朱棣以"清君侧"为名起兵，经过四年战争夺取皇位，是为明成祖。' },
+                    { year: '1405-1433年', title: '郑和下西洋', desc: '郑和率领庞大船队七次远航西洋，到达东南亚、印度洋乃至东非，是世界航海史上的壮举。' },
+                    { year: '1421年', title: '迁都北京', desc: '明成祖正式迁都北京，北京从此成为中国的政治中心。' },
+                    { year: '1449年', title: '土木堡之变', desc: '明英宗在土木堡被瓦剌俘虏，北京危急，于谦力挽狂澜，取得北京保卫战胜利。' },
+                    { year: '1510年', title: '刘六刘七起义', desc: '河北农民起义，波及数省，是明朝中期规模最大的农民起义之一。' },
+                    { year: '1550年', title: '庚戌之变', desc: '俺答汗率军包围北京，明朝被迫开放互市。' },
+                    { year: '1560年代', title: '戚继光抗倭', desc: '戚继光、俞大猷等将领率军平定东南沿海倭患。' },
+                    { year: '1572-1582年', title: '张居正改革', desc: '张居正推行一条鞭法等改革，使明朝出现短暂的中兴局面。' },
+                    { year: '1592-1598年', title: '万历援朝', desc: '明朝出兵援助朝鲜抗击日本丰臣秀吉的侵略，最终取得胜利。' },
+                    { year: '1601年', title: '利玛窦进京', desc: '意大利传教士利玛窦到达北京，传播西方科学文化，促进了中西文化交流。' },
+                    { year: '1626年', title: '宁远之战', desc: '袁崇焕在宁远以红夷大炮击败努尔哈赤，努尔哈赤受伤后不久去世。' },
+                    { year: '1644年', title: '明朝灭亡', desc: '李自成攻入北京，崇祯帝自缢于煤山，明朝灭亡。' }
+                ],
+                achievements: ['永乐大典', '郑和下西洋', '紫禁城', '本草纲目', '天工开物', '心学', '王阳明', '资本主义萌芽'],
+                culture: [
+                    { icon: '📚', name: '小说繁荣', desc: '《三国演义》《水浒传》《西游记》《金瓶梅》等长篇小说问世，开创了中国古典小说的新纪元。' },
+                    { icon: '🎭', name: '戏曲发展', desc: '汤显祖《牡丹亭》等传奇作品，将明代戏曲推向高峰。昆曲也在此时形成并发展。' },
+                    { icon: '🧠', name: '阳明心学', desc: '王阳明提出"致良知""知行合一"，心学影响深远，传播至日本、朝鲜等地。' },
+                    { icon: '🔬', name: '科学巨著', desc: '李时珍《本草纲目》、宋应星《天工开物》、徐光启《农政全书》等科学著作集大成。' }
+                ],
+                summary: '明朝276年，有洪武之治、永乐盛世的辉煌，也有宦官专权、党争不断的衰败。它留下的文化遗产至今仍熠熠生辉，紫禁城、长城、四大名著等都是中华文明的瑰宝。'
+            },
+            {
+                id: 'qing',
+                name: '清',
+                period: '1644 - 1912年',
+                duration: '268年',
+                capital: '北京',
+                founder: '皇太极（清太宗）',
+                lastRuler: '溥仪（宣统帝）',
+                overview: '清朝是中国历史上最后一个封建王朝，也是第二个由少数民族建立的大一统王朝。康雍乾三朝达到鼎盛，疆域空前辽阔，奠定了现代中国版图的基础。但鸦片战争后，清朝在列强入侵和内部矛盾中走向衰落，最终在辛亥革命中被推翻，结束了中国两千多年的封建帝制。',
+                rulers: [
+                    { name: '皇太极', title: '清太宗', reign: '1626 - 1643年' },
+                    { name: '福临', title: '清世祖（顺治）', reign: '1643 - 1661年' },
+                    { name: '玄烨', title: '清圣祖（康熙）', reign: '1661 - 1722年' },
+                    { name: '胤禛', title: '清世宗（雍正）', reign: '1722 - 1735年' },
+                    { name: '弘历', title: '清高宗（乾隆）', reign: '1735 - 1796年' },
+                    { name: '颙琰', title: '清仁宗（嘉庆）', reign: '1796 - 1820年' },
+                    { name: '旻宁', title: '清宣宗（道光）', reign: '1820 - 1850年' },
+                    { name: '奕詝', title: '清文宗（咸丰）', reign: '1850 - 1861年' },
+                    { name: '载淳', title: '清穆宗（同治）', reign: '1861 - 1875年' },
+                    { name: '载湉', title: '清德宗（光绪）', reign: '1875 - 1908年' },
+                    { name: '溥仪', title: '宣统帝', reign: '1908 - 1912年' }
+                ],
+                events: [
+                    { year: '1616年', title: '后金建立', desc: '努尔哈赤统一女真各部，建立后金。' },
+                    { year: '1644年', title: '清朝入关', desc: '吴三桂引清兵入关，清军击败李自成，定都北京。' },
+                    { year: '1662年', title: '郑成功收复台湾', desc: '郑成功驱逐荷兰殖民者，收复台湾。' },
+                    { year: '1683年', title: '统一台湾', desc: '康熙帝派施琅收复台湾，设台湾府，纳入清朝版图。' },
+                    { year: '1685-1686年', title: '雅克萨之战', desc: '清军击败沙俄侵略军，签订《尼布楚条约》，划定中俄东段边界。' },
+                    { year: '1722-1735年', title: '摊丁入亩', desc: '雍正帝推行摊丁入亩等改革，减轻了无地农民的负担。' },
+                    { year: '1755-1759年', title: '平定准噶尔', desc: '乾隆帝出兵平定准噶尔部和大小和卓叛乱，统一新疆。' },
+                    { year: '1793年', title: '马戛尔尼使团访华', desc: '英国马戛尔尼使团访华，要求通商被拒，中西关系出现裂痕。' },
+                    { year: '1840年', title: '鸦片战争', desc: '英国发动鸦片战争，中国战败，签订《南京条约》，中国开始沦为半殖民地半封建社会。' },
+                    { year: '1851-1864年', title: '太平天国运动', desc: '洪秀全领导太平天国运动，席卷大半个中国，沉重打击了清朝统治。' },
+                    { year: '1861年', title: '洋务运动', desc: '曾国藩、李鸿章等洋务派发起"自强""求富"的洋务运动，创办近代军事工业和民用企业。' },
+                    { year: '1894年', title: '甲午战争', desc: '中日甲午战争，中国战败，签订《马关条约》，民族危机加深。' },
+                    { year: '1898年', title: '戊戌变法', desc: '光绪帝支持康有为、梁启超推行变法，历时103天失败，史称"百日维新"。' },
+                    { year: '1900年', title: '八国联军侵华', desc: '英、美、德、法、俄、日、意、奥八国联军侵华，签订《辛丑条约》。' },
+                    { year: '1911年', title: '辛亥革命', desc: '孙中山领导的辛亥革命爆发，各省纷纷独立。' },
+                    { year: '1912年', title: '清朝灭亡', desc: '溥仪退位，清朝正式结束，中国两千多年的封建帝制终结。' }
+                ],
+                achievements: ['康乾盛世', '四库全书', '京剧形成', '红楼梦', '疆域奠定', '考据学', '圆明园', '洋务运动'],
+                culture: [
+                    { icon: '📚', name: '古典小说巅峰', desc: '曹雪芹《红楼梦》代表了中国古典小说的最高成就，与《三国演义》《水浒传》《西游记》并称四大名著。' },
+                    { icon: '🎭', name: '京剧诞生', desc: '乾隆五十五年四大徽班进京，与汉调等融合，逐渐形成京剧，成为中国国粹。' },
+                    { icon: '🎨', name: '绘画流派', desc: '"四王"、"扬州八怪"等绘画流派纷呈，石涛、八大山人等个性鲜明。' },
+                    { icon: '📖', name: '《四库全书》', desc: '乾隆年间编纂的大型丛书，收录图书三千余种，是中国古代最大的文化工程。' }
+                ],
+                summary: '清朝从康乾盛世的辉煌到鸦片战争后的屈辱，见证了中国从传统走向近代的艰难历程。它留下的历史教训和文化遗产，至今值得我们深思。疆域的奠定和多民族国家的巩固是其重要的历史贡献。'
+            }
+        ];
+
+        let currentDynastyId = 'xia';
+        let currentTab = 'overview';
+
+        function init() {
+            renderTimeline();
+            renderDetail(currentDynastyId);
+            setupSearch();
+            setupScroll();
+        }
+
+        function renderTimeline() {
+            const list = document.getElementById('timelineList');
+            list.innerHTML = dynastyData.map(d => `
+                <div class="timeline-item ${d.id === currentDynastyId ? 'active' : ''}" data-id="${d.id}" onclick="selectDynasty('${d.id}')">
+                    <div class="timeline-dot"></div>
+                    <div class="dynasty-name">${d.name}朝</div>
+                    <div class="dynasty-period">${d.period} <span class="dynasty-duration">${d.duration}</span></div>
+                </div>
+            `).join('');
+        }
+
+        function selectDynasty(id) {
+            currentDynastyId = id;
+            currentTab = 'overview';
+            renderTimeline();
+            renderDetail(id);
+            document.getElementById('detailPanel').scrollTop = 0;
+        }
+
+        function renderDetail(id) {
+            const d = dynastyData.find(x => x.id === id);
+            if (!d) return;
+            
+            const panel = document.getElementById('detailPanel');
+            const hasManyEvents = d.events.length > 6;
+            
+            panel.innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-dynasty-name">${d.name}</div>
+                    <div class="detail-period">${d.period}</div>
+                    <div class="detail-duration">存续 ${d.duration}</div>
+                </div>
+
+                <div class="info-bar">
+                    <div class="info-bar-item">
+                        <div class="info-bar-label">都城</div>
+                        <div class="info-bar-value">${d.capital.split('、')[0]}</div>
+                    </div>
+                    <div class="info-bar-item">
+                        <div class="info-bar-label">开国君主</div>
+                        <div class="info-bar-value">${d.founder.replace(/（.*）/, '')}</div>
+                    </div>
+                    <div class="info-bar-item">
+                        <div class="info-bar-label">末代君主</div>
+                        <div class="info-bar-value">${d.lastRuler.replace(/（.*）/, '')}</div>
+                    </div>
+                    <div class="info-bar-item">
+                        <div class="info-bar-label">帝王数</div>
+                        <div class="info-bar-value">${d.rulers.length}位</div>
+                    </div>
+                    <div class="info-bar-item">
+                        <div class="info-bar-label">历史事件</div>
+                        <div class="info-bar-value">${d.events.length}件</div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn ${currentTab === 'overview' ? 'active' : ''}" onclick="switchTab('overview')">概况</button>
+                    <button class="tab-btn ${currentTab === 'rulers' ? 'active' : ''}" onclick="switchTab('rulers')">帝王</button>
+                    <button class="tab-btn ${currentTab === 'events' ? 'active' : ''}" onclick="switchTab('events')">大事</button>
+                    <button class="tab-btn ${currentTab === 'culture' ? 'active' : ''}" onclick="switchTab('culture')">文化</button>
+                    <button class="tab-btn ${currentTab === 'summary' ? 'active' : ''}" onclick="switchTab('summary')">评价</button>
+                </div>
+
+                <div class="content-section ${currentTab === 'overview' ? 'active' : ''}" id="tab-overview">
+                    <div class="info-card">
+                        <div class="card-title">朝代概述</div>
+                        <div class="card-content">${d.overview}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-title">基本信息</div>
+                        <div class="card-content">
+                            <table class="compare-table">
+                                <tr><th>项目</th><th>内容</th></tr>
+                                <tr><td>起止时间</td><td>${d.period}</td></tr>
+                                <tr><td>存续时长</td><td>${d.duration}</td></tr>
+                                <tr><td>都城</td><td>${d.capital}</td></tr>
+                                <tr><td>开国君主</td><td>${d.founder}</td></tr>
+                                <tr><td>末代君主</td><td>${d.lastRuler}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-title">主要成就</div>
+                        <div class="achievement-tags">
+                            ${d.achievements.map(a => `<span class="tag">${a}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section ${currentTab === 'rulers' ? 'active' : ''}" id="tab-rulers">
+                    <div class="info-card">
+                        <div class="card-title">重要帝王 <span style="font-size:0.75rem;color:#888;font-weight:400;">（横向滑动查看更多）</span></div>
+                        <div class="ruler-scroll">
+                            ${d.rulers.map(r => `
+                                <div class="ruler-card">
+                                    <div class="ruler-name">${r.name}</div>
+                                    <div class="ruler-title">${r.title || '—'}</div>
+                                    <div class="ruler-reign">${r.reign}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section ${currentTab === 'events' ? 'active' : ''}" id="tab-events">
+                    <div class="info-card">
+                        <div class="card-title">重大事件 <span style="font-size:0.75rem;color:#888;font-weight:400;">（点击卡片展开详情）</span></div>
+                        <div class="event-grid" id="eventGrid">
+                            ${d.events.map((e, idx) => `
+                                <div class="event-card ${idx >= 6 && hasManyEvents ? 'collapsed-extra' : ''}" onclick="toggleExpand(this)" style="${idx >= 6 && hasManyEvents ? 'display:none;' : ''}">
+                                    <div class="event-year">${e.year}</div>
+                                    <div class="event-title">${e.title}</div>
+                                    <div class="event-desc">${e.desc}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${hasManyEvents ? `<button class="expand-btn" id="eventExpandBtn" onclick="toggleEventExpand()">▼ 展开全部 ${d.events.length} 件大事</button>` : ''}
+                    </div>
+                </div>
+
+                <div class="content-section ${currentTab === 'culture' ? 'active' : ''}" id="tab-culture">
+                    <div class="info-card">
+                        <div class="card-title">文化特色</div>
+                        <div class="culture-grid">
+                            ${d.culture.map(c => `
+                                <div class="culture-card">
+                                    <div class="culture-icon">${c.icon}</div>
+                                    <div class="culture-name">${c.name}</div>
+                                    <div class="culture-desc">${c.desc}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section ${currentTab === 'summary' ? 'active' : ''}" id="tab-summary">
+                    <div class="info-card">
+                        <div class="card-title">历史评价</div>
+                        <div class="card-content">${d.summary}</div>
+                    </div>
+                    <div class="quote-box">
+                        "以铜为镜，可以正衣冠；以史为镜，可以知兴替；以人为镜，可以明得失。"<br>
+                        <span style="font-size:0.8rem;opacity:0.7;">—— 唐太宗李世民</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            renderDetail(currentDynastyId);
+        }
+
+        function toggleExpand(card) {
+            card.classList.toggle('expanded');
+        }
+
+        function toggleEventExpand() {
+            const extras = document.querySelectorAll('.collapsed-extra');
+            const btn = document.getElementById('eventExpandBtn');
+            const isExpanded = btn.dataset.expanded === 'true';
+            
+            extras.forEach(el => {
+                el.style.display = isExpanded ? 'none' : 'block';
+            });
+            
+            btn.dataset.expanded = !isExpanded;
+            btn.textContent = isExpanded ? `▼ 展开全部 ${extras.length + 6} 件大事` : '▲ 收起部分大事';
+        }
+
+        function setupSearch() {
+            const input = document.getElementById('searchInput');
+            input.addEventListener('input', (e) => {
+                const query = e.target.value.trim().toLowerCase();
+                const items = document.querySelectorAll('.timeline-item');
+                
+                if (!query) {
+                    items.forEach(item => item.classList.remove('hidden'));
+                    return;
+                }
+                
+                items.forEach(item => {
+                    const id = item.dataset.id;
+                    const d = dynastyData.find(x => x.id === id);
+                    const text = `${d.name} ${d.period} ${d.overview} ${d.rulers.map(r => r.name + r.title).join(' ')} ${d.events.map(e => e.title + e.desc).join(' ')}`.toLowerCase();
+                    item.classList.toggle('hidden', !text.includes(query));
+                });
+            });
+        }
+
+        function setupScroll() {
+            const panel = document.getElementById('detailPanel');
+            const btn = document.getElementById('backToTop');
+            panel.addEventListener('scroll', () => {
+                btn.classList.toggle('show', panel.scrollTop > 300);
+            });
+        }
+
+        function scrollToTop() {
+            document.getElementById('detailPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        init();
+    </script>
+</body>
+</html>

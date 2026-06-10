@@ -1,0 +1,160 @@
+<view class="container">
+  <!-- 左侧时间轴 -->
+  <scroll-view class="timeline-sidebar" scroll-y enhanced show-scrollbar>
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索朝代、帝王或事件..." bindinput="onSearchInput" />
+    </view>
+    <view class="timeline-title">历史时间轴</view>
+    <view class="timeline-scroll">
+      <view wx:for="{{filteredData}}" wx:key="id" class="timeline-item {{item.id === currentDynastyId ? 'active' : ''}}" bindtap="onSelectDynasty" data-id="{{item.id}}">
+        <view class="timeline-dot"></view>
+        <view class="dynasty-name">{{item.name}}朝</view>
+        <view class="dynasty-period">{{item.period}} <text class="dynasty-duration">{{item.duration}}</text></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 右侧详情 -->
+  <scroll-view class="detail-panel" scroll-y enhanced show-scrollbar scroll-top="{{detailScrollTop}}" bindscroll="onDetailScroll">
+    <!-- 头部 -->
+    <view class="detail-header">
+      <view class="detail-dynasty-name">{{currentDynasty.name}}</view>
+      <view class="detail-period">{{currentDynasty.period}}</view>
+      <view class="detail-duration">存续 {{currentDynasty.duration}}</view>
+    </view>
+
+    <!-- 信息条 -->
+    <view class="info-bar">
+      <view class="info-bar-item">
+        <view class="info-bar-label">都城</view>
+        <view class="info-bar-value">{{currentDynasty.capital}}</view>
+      </view>
+      <view class="info-bar-item">
+        <view class="info-bar-label">开国君主</view>
+        <view class="info-bar-value">{{currentDynasty.founder}}</view>
+      </view>
+      <view class="info-bar-item">
+        <view class="info-bar-label">末代君主</view>
+        <view class="info-bar-value">{{currentDynasty.lastRuler}}</view>
+      </view>
+      <view class="info-bar-item">
+        <view class="info-bar-label">帝王数</view>
+        <view class="info-bar-value">{{currentDynasty.rulers.length}}位</view>
+      </view>
+      <view class="info-bar-item">
+        <view class="info-bar-label">历史事件</view>
+        <view class="info-bar-value">{{currentDynasty.events.length}}件</view>
+      </view>
+    </view>
+
+    <!-- 标签页 -->
+    <view class="tabs">
+      <view class="tab-btn {{currentTab === 'overview' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="overview">概况</view>
+      <view class="tab-btn {{currentTab === 'rulers' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="rulers">帝王</view>
+      <view class="tab-btn {{currentTab === 'events' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="events">大事</view>
+      <view class="tab-btn {{currentTab === 'culture' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="culture">文化</view>
+      <view class="tab-btn {{currentTab === 'summary' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="summary">评价</view>
+    </view>
+
+    <!-- 概况 -->
+    <view wx:if="{{currentTab === 'overview'}}">
+      <view class="info-card">
+        <view class="card-title">朝代概述</view>
+        <view class="card-content">{{currentDynasty.overview}}</view>
+      </view>
+      <view class="info-card">
+        <view class="card-title">基本信息</view>
+        <view class="compare-table">
+          <view class="compare-row">
+            <view class="compare-label">起止时间</view>
+            <view class="compare-value">{{currentDynasty.period}}</view>
+          </view>
+          <view class="compare-row">
+            <view class="compare-label">存续时长</view>
+            <view class="compare-value">{{currentDynasty.duration}}</view>
+          </view>
+          <view class="compare-row">
+            <view class="compare-label">都城</view>
+            <view class="compare-value">{{currentDynasty.capital}}</view>
+          </view>
+          <view class="compare-row">
+            <view class="compare-label">开国君主</view>
+            <view class="compare-value">{{currentDynasty.founder}}</view>
+          </view>
+          <view class="compare-row">
+            <view class="compare-label">末代君主</view>
+            <view class="compare-value">{{currentDynasty.lastRuler}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="info-card">
+        <view class="card-title">主要成就</view>
+        <view class="achievement-tags">
+          <view wx:for="{{currentDynasty.achievements}}" wx:key="*this" class="tag">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 帝王 -->
+    <view wx:if="{{currentTab === 'rulers'}}">
+      <view class="info-card">
+        <view class="card-title">重要帝王 <text class="card-subtitle">（横向滑动查看更多）</text></view>
+        <scroll-view class="ruler-scroll" scroll-x enhanced show-scrollbar>
+          <view wx:for="{{currentDynasty.rulers}}" wx:key="index" class="ruler-card">
+            <view class="ruler-name">{{item.name}}</view>
+            <view class="ruler-title">{{item.title || '—'}}</view>
+            <view class="ruler-reign">{{item.reign}}</view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 大事 -->
+    <view wx:if="{{currentTab === 'events'}}">
+      <view class="info-card">
+        <view class="card-title">重大事件 <text class="card-subtitle">（点击卡片展开详情）</text></view>
+        <view class="event-grid">
+          <view wx:for="{{currentDynasty.events}}" wx:key="index" class="event-card {{expandedEvents[index] ? 'expanded' : ''}}" bindtap="onToggleEventCard" data-index="{{index}}" hidden="{{index >= 6 && !eventExpanded}}">
+            <view class="event-year">{{item.year}}</view>
+            <view class="event-title">{{item.title}}</view>
+            <view class="event-desc">{{item.desc}}</view>
+          </view>
+        </view>
+        <view wx:if="{{currentDynasty.events.length > 6}}" class="expand-btn" bindtap="onToggleEventExpand">
+          {{eventExpanded ? '▲ 收起部分大事' : '▼ 展开全部 ' + currentDynasty.events.length + ' 件大事'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 文化 -->
+    <view wx:if="{{currentTab === 'culture'}}">
+      <view class="info-card">
+        <view class="card-title">文化特色</view>
+        <view class="culture-grid">
+          <view wx:for="{{currentDynasty.culture}}" wx:key="index" class="culture-card">
+            <view class="culture-icon">{{item.icon}}</view>
+            <view class="culture-name">{{item.name}}</view>
+            <view class="culture-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评价 -->
+    <view wx:if="{{currentTab === 'summary'}}">
+      <view class="info-card">
+        <view class="card-title">历史评价</view>
+        <view class="card-content">{{currentDynasty.summary}}</view>
+      </view>
+      <view class="quote-box">
+        <text>"以铜为镜，可以正衣冠；以史为镜，可以知兴替；以人为镜，可以明得失。"
+</text>
+        <view class="quote-author">—— 唐太宗李世民</view>
+      </view>
+    </view>
+
+  </scroll-view>
+
+  <!-- 返回顶部按钮 -->
+  <view wx:if="{{showBackToTop}}" class="back-to-top" bindtap="onScrollToTop">↑</view>
+</view>

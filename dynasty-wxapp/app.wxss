@@ -1,0 +1,25 @@
+page {
+  --c-ink: #1a1a1a;
+  --c-paper: #f5f0e8;
+  --c-paper-dark: #e8e0d4;
+  --c-vermilion: #c23a30;
+  --c-vermilion-light: #d4584e;
+  --c-gold: #b8973d;
+  --c-gold-light: #d4b86a;
+  --c-jade: #2d6a4f;
+  --c-jade-light: #40916c;
+  --c-indigo: #2c3e50;
+  --c-indigo-light: #34495e;
+  --c-border: #c9b99a;
+  --c-shadow: rgba(0,0,0,0.08);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'SimSun', serif;
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 2px; }
